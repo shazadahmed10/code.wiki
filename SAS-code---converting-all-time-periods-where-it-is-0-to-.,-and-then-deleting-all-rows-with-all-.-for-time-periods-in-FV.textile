@@ -1,0 +1,28 @@
+data hts4;
+set hts3;
+if fy2015q2 = 0 then fy2015q2 = .;
+if fy2015q3 = 0 then fy2015q3 = .;
+if fy2015q4 = 0 then fy2015q4 = .;
+if fy2015apr = 0 then fy2015apr = .;
+if fy2016apr = 0 then fy2016apr = .;
+if fy2017apr = 0 then fy2017apr = .;
+if fy2016q1 = 0 then fy2016q1 = .;
+if fy2016q2 = 0 then fy2016q2 = .;
+if fy2016q3 = 0 then fy2016q3 = .;
+if fy2016q4 = 0 then fy2016q4 = .;
+if fy2017q1 = 0 then fy2017q1 = .;
+if fy2017q2 = 0 then fy2017q2 = .;
+if fy2017q3 = 0 then fy2017q3 = .;
+if fy2017q4 = 0 then fy2017q4 = .;
+if fy2018q1 = 0 then fy2018q1 = .;
+if FY2016_TARGETS = 0 then FY2016_TARGETS = .;
+if FY2017_TARGETS = 0 then FY2017_TARGETS = .;
+if FY2018_TARGETS = 0 then FY2018_TARGETS = .;
+run;
+
+data hts5;
+set hts4;
+if (fy2015q2 = . & fy2015q3 = . & fy2015q4 = . & fy2015apr = . & fy2016apr = . & fy2017apr = . & fy2016q1 = . & fy2016q2 = . 
+& fy2016q3 = . & fy2016q4 = . & fy2017q1 = . & fy2017q2 = . & fy2017q3 = . & fy2017q4 = . & fy2018q1 = . & FY2016_TARGETS = . 
+& FY2017_TARGETS = . & FY2018_TARGETS = .) then delete;
+run;
